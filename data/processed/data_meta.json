@@ -1,0 +1,12 @@
+{
+  "page_last_updated": "2026-12-16",
+  "data_access_date": "2026-12-16",
+  "fractracker_most_recent_record": "2026-10-27",
+  "policy_most_recent_selected_action": "2026-11-03",
+  "source_urls": {
+    "fractracker": "https://www.fractracker.org/data-centers/",
+    "fractracker_sheet": "https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486",
+    "policy_database": "https://www.datacenterpolicy.com/",
+    "policy_doi": "https://doi.org/10.17613/PVSTG-4A775"
+  }
+}

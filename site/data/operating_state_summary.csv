@@ -1,0 +1,37 @@
+state,facilities,hyperscale_or_mega,with_reported_mw,reported_mw,top_operator
+AK,1,1,1,120.0,"Far North Digital, LLC"
+AL,4,1,0,0,Google
+AR,2,0,0,0,Windstream
+AZ,9,3,8,562.0,QTS Data Centers
+CA,9,0,3,95.0,EdgeConnex
+CO,4,0,2,5.0,CoreSite
+GA,85,14,62,3266.5,QTS Data Centers
+IA,5,0,0,0,Microsoft
+IL,5,1,3,89.0,Aligned Data Centers
+IN,7,1,2,2204.4,Amazon
+KY,2,0,1,25.0,Not reported
+LA,1,0,0,0,Not reported
+MA,2,0,2,33.0,Not reported
+MD,3,0,2,3.0,Not reported
+MI,1,1,1,30.0,Not reported
+MN,2,0,2,15.0,DataBank
+MO,5,0,0,0,Meta
+MS,1,1,0,0,Amazon
+NC,7,0,3,51.0,Crexi
+ND,3,3,2,555.0,Critical Data House
+NE,6,1,1,17.0,Meta
+NH,1,0,0,0,Not reported
+NJ,5,0,2,24.0,DataVerge
+NM,5,0,0,0,Not reported
+NV,4,2,3,597.0,Switch
+NY,15,0,14,325.0,DataBank
+OH,18,4,11,1536.6,Amazon
+OK,5,1,1,10.0,Google
+OR,9,1,3,57.0,Meta
+PA,41,1,17,205.6,Lumen
+SC,2,0,0,0,Not reported
+TN,4,1,1,498.0,Google
+TX,64,11,26,3940.65,CyrusOne
+VA,180,4,12,942.7,Amazon
+WA,17,0,3,99.5,CyrusOne
+WI,2,1,1,1.6,Microsoft

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independently built atlas of reported operating U.S. data centers and enacted local policy restrictions.">
+  <title>U.S. Data Center Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#operating" aria-label="U.S. Data Center Atlas home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>U.S. Data Center Atlas</span>
+    </a>
+    <nav class="primary-nav" aria-label="Atlas sections">
+      <a href="#operating" data-route="operating">Operating data centers</a>
+      <a href="#restrictions" data-route="restrictions">Local restrictions</a>
+      <a href="#methodology" data-route="methodology">How AI built this site</a>
+    </nav>
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch color theme">Theme</button>
+  </header>
+
+  <main id="main">
+    <section class="page" id="operating" data-page="operating" aria-labelledby="operating-title">
+      <div class="hero hero-operating">
+        <div class="eyebrow">Reported installed base</div>
+        <h1 id="operating-title">Where are operating data centers?</h1>
+        <p class="dek">Explore 536 facilities that FracTracker Alliance identified as operating. Dot size shows the reported size class; orange identifies records with reported community pushback.</p>
+        <div class="stat-row" aria-label="Operating data center summary">
+          <div><strong id="operating-count">536</strong><span>operating records</span></div>
+          <div><strong id="operating-states">—</strong><span>states represented</span></div>
+          <div><strong id="operating-mw">—</strong><span>single-value MW reported</span></div>
+        </div>
+      </div>
+
+      <div class="content-shell">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Interactive map</div>
+            <h2>Reported operating facilities</h2>
+          </div>
+          <p>Search by facility, city, state or operator. Select a point for source details.</p>
+        </div>
+
+        <div class="controls controls-operating" aria-label="Operating facility filters">
+          <label>Search
+            <input id="facility-search" type="search" placeholder="Facility, city or operator">
+          </label>
+          <label>State
+            <select id="facility-state"><option value="">All states</option></select>
+          </label>
+          <button class="secondary-button" id="facility-clear" type="button">Clear filters</button>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div class="map-toolbar" aria-label="Map controls">
+              <div class="legend operating-legend" aria-label="Operating map legend">
+                <span><i class="dot dot-standard"></i>Operating</span>
+                <span><i class="dot dot-pushback"></i>Pushback reported</span>
+                <span><i class="dot dot-uncertain"></i>Medium or low location confidence</span>
+              </div>
+              <div class="zoom-controls">
+                <button type="button" id="facility-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" id="facility-zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" id="facility-zoom-reset">Reset</button>
+              </div>
+            </div>
+            <svg id="facility-map" class="map-svg" viewBox="0 0 975 610" role="img" aria-label="Map of reported operating data centers in the United States"></svg>
+            <div class="tooltip" id="facility-tooltip" role="tooltip" hidden></div>
+          </div>
+          <aside class="detail-panel" id="facility-detail" aria-live="polite">
+            <div class="panel-kicker">Facility details</div>
+            <h3>Select a point</h3>
+            <p>Click a facility to review its reported location, operator, capacity, location confidence and source links.</p>
+          </aside>
+        </div>
+        <div class="result-panel" id="facility-results" aria-live="polite" hidden></div>
+
+        <div class="section-heading table-heading">
+          <div><div class="eyebrow">State summary</div><h2>Where reported facilities cluster</h2></div>
+          <p>Reported MW includes only single numeric values. Ranges are excluded.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="operating-state-table">
+            <thead><tr><th>State</th><th>Facilities</th><th>Hyperscale or mega</th><th>With reported MW</th><th>Reported MW</th><th>Top operator</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="source-footer">
+        <p><strong>Source:</strong> <a href="https://www.fractracker.org/data-centers/">FracTracker Alliance Open U.S. Data Centers Tracker</a> and its <a href="https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486">public Google Sheet</a>.</p>
+        <p><strong>Limit:</strong> FracTracker states that its tracker is regularly updated and still incomplete. Record dates are not facility opening dates. Last page update: <span data-meta="page_last_updated">—</span>; data accessed: <span data-meta="data_access_date">—</span>; latest FracTracker record update: <span data-meta="fractracker_most_recent_record">—</span>.</p>
+      </footer>
+    </section>
+
+    <section class="page" id="restrictions" data-page="restrictions" aria-labelledby="restrictions-title" hidden>
+      <div class="hero hero-restrictions">
+        <div class="eyebrow">Passed and enacted local actions</div>
+        <h1 id="restrictions-title">Where are communities restricting data centers?</h1>
+        <p class="dek">The Data Center Policy Database records 469 passed or enacted local actions. The map groups multi-mechanism records into bans, moratoria, zoning and siting rules, or other local actions.</p>
+        <div class="stat-row" aria-label="Local policy summary">
+          <div><strong id="policy-count">469</strong><span>local actions</span></div>
+          <div><strong id="policy-counties">—</strong><span>counties shown</span></div>
+          <div><strong id="policy-states">—</strong><span>states represented</span></div>
+        </div>
+      </div>
+
+      <div class="content-shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Interactive county map</div><h2>Local restrictions by strongest action</h2></div>
+          <p>If a county has several actions, the display priority is ban, moratorium, zoning and siting, then other action.</p>
+        </div>
+
+        <fieldset class="policy-filters">
+          <legend>Show policy types</legend>
+          <label><input type="checkbox" name="policy-type" value="Ban" checked> Ban</label>
+          <label><input type="checkbox" name="policy-type" value="Moratorium" checked> Moratorium</label>
+          <label><input type="checkbox" name="policy-type" value="Zoning & siting" checked> Zoning &amp; siting</label>
+          <label><input type="checkbox" name="policy-type" value="Other local action" checked> Other local action</label>
+          <label class="expired-toggle"><input id="hide-expired" type="checkbox"> Hide expired moratoria</label>
+          <button class="secondary-button" id="policy-reset" type="button">Reset filters</button>
+        </fieldset>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div class="legend policy-legend" aria-label="Policy map legend">
+              <button type="button" data-policy-legend="Ban"><i style="--swatch:#7a0019"></i>Ban</button>
+              <button type="button" data-policy-legend="Moratorium"><i style="--swatch:#d95f0e"></i>Moratorium</button>
+              <button type="button" data-policy-legend="Zoning & siting"><i style="--swatch:#2b6f92"></i>Zoning &amp; siting</button>
+              <button type="button" data-policy-legend="Other local action"><i style="--swatch:#7c6aa6"></i>Other</button>
+              <span><i style="--swatch:#efc59f"></i>Expired moratorium</span>
+            </div>
+            <svg id="policy-map" class="map-svg" viewBox="0 0 975 610" role="img" aria-label="County map of passed or enacted local data center policy actions"></svg>
+            <div class="tooltip" id="policy-tooltip" role="tooltip" hidden></div>
+          </div>
+          <aside class="detail-panel" id="policy-detail" aria-live="polite">
+            <div class="panel-kicker">County details</div>
+            <h3>Select a county</h3>
+            <p>Click a colored county to review its local actions, dates, mechanisms and source links.</p>
+          </aside>
+        </div>
+
+        <div class="section-heading table-heading">
+          <div><div class="eyebrow">State summary</div><h2>Local action by state</h2></div>
+          <p>Each policy record is counted once in its state, including multi-county actions.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="policy-state-table">
+            <thead><tr><th>State</th><th>Policies</th><th>Moratoria</th><th>Bans</th><th>Zoning &amp; siting</th><th>Other</th><th>Mix</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart-card">
+            <div class="chart-card-header"><div><div class="eyebrow">Year over year</div><h2>Local actions passed per year</h2></div><a id="datawrapper-link" href="data/datawrapper_local_actions_by_year.csv">Download CSV</a></div>
+            <p class="chart-note">One policy lacks an action date and is omitted. The current year is partial.</p>
+            <div id="line-chart" class="chart-frame" aria-label="Line chart of local actions passed per year"></div>
+          </article>
+          <article class="chart-card">
+            <div class="chart-card-header"><div><div class="eyebrow">State and type</div><h2>Composition of local actions</h2></div><a id="flourish-link" href="data/flourish_local_actions_treemap.csv">Download CSV</a></div>
+            <p class="chart-note">Area is proportional to the number of records in each state and policy category.</p>
+            <div id="treemap-chart" class="chart-frame" aria-label="Treemap of local actions by state and type"></div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="source-footer">
+        <p><strong>Source:</strong> Bridges, Lauren, Grace Gould, Catarina Coelho Herrera, Isabella Scoresone, and Jack Hauger. 2026. <a href="https://www.datacenterpolicy.com/">The Data Center Policy Database</a>. <a href="https://doi.org/10.17613/PVSTG-4A775">DOI: 10.17613/PVSTG-4A775</a>.</p>
+        <p><strong>Limit:</strong> Policy information changes and may be incomplete. The source does not guarantee accuracy and does not provide legal advice. Last page update: <span data-meta="page_last_updated">—</span>; data accessed: <span data-meta="data_access_date">—</span>; latest selected action: <span data-meta="policy_most_recent_selected_action">—</span>.</p>
+      </footer>
+    </section>
+
+    <section class="page" id="methodology" data-page="methodology" aria-labelledby="methodology-title" hidden>
+      <div class="hero hero-methodology">
+        <div class="eyebrow">Methods and transparency</div>
+        <h1 id="methodology-title">How AI assisted the build</h1>
+        <p class="dek">This page documents the reproducible development process, data checks, analytical choices and limitations. It is a technical methods record, not the student’s personal AI disclosure statement.</p>
+      </div>
+
+      <div class="content-shell methods-shell">
+        <section class="method-section" aria-labelledby="method-sources">
+          <div class="section-heading"><div><div class="eyebrow">Step 1</div><h2 id="method-sources">Retrieve the original sources</h2></div></div>
+          <div class="method-grid">
+            <article><h3>FracTracker Alliance</h3><p>The public “FracTracker Data Centers” Sheet was downloaded as CSV. The raw file is preserved unchanged. The operating map keeps only records whose status is exactly <em>Operating</em>.</p><a href="https://www.fractracker.org/data-centers/">Open source</a></article>
+            <article><h3>Data Center Policy Database</h3><p>The complete public CSV export was downloaded through the database’s export endpoint. The local-policy analysis keeps records at the local level with status <em>Passed</em> or <em>Signed/Enacted</em>.</p><a href="https://www.datacenterpolicy.com/">Open source</a></article>
+            <article><h3>Map boundaries</h3><p>County and state outlines come from the Census-derived <code>us-atlas</code> package. No administrative boundaries were generated by AI.</p><a href="https://github.com/topojson/us-atlas">Open source</a></article>
+          </div>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-validation">
+          <div class="section-heading"><div><div class="eyebrow">Step 2</div><h2 id="method-validation">Validate before visualizing</h2></div><p>The checks below are generated from the current raw downloads.</p></div>
+          <div id="validation-cards" class="validation-cards" aria-live="polite"></div>
+          <div class="decision-table-wrap">
+            <table class="decision-table">
+              <thead><tr><th>Issue</th><th>Finding</th><th>Decision</th></tr></thead>
+              <tbody>
+                <tr><td>Incomplete facility inventory</td><td>FracTracker describes the tracker as incomplete and regularly updated.</td><td>Use “reported” throughout and avoid claims that totals are a complete census.</td></tr>
+                <tr><td>Facility capacity</td><td>Many operating records lack MW; 19 records provide ranges.</td><td>Sum only single numeric MW values and show how many records contribute.</td></tr>
+                <tr><td>Facility dates</td><td>Tracker dates describe record creation and updates, not opening dates.</td><td>Do not build an operating-facility timeline.</td></tr>
+                <tr><td>County names</td><td>Five policy locations did not match Census county names because of state or spelling inconsistencies.</td><td>Apply five documented corrections while preserving the raw export.</td></tr>
+                <tr><td>Missing policy fields</td><td>One selected action has no date; four have no source URL in the export.</td><td>Keep them on the map and state totals. Omit the undated record from the year chart and label missing links.</td></tr>
+                <tr><td>Policy categories</td><td>Many records list several mechanisms.</td><td>Classify each record by priority: ban, moratorium, zoning and siting, then other.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-process">
+          <div class="section-heading"><div><div class="eyebrow">Step 3</div><h2 id="method-process">Build, inspect and revise</h2></div></div>
+          <ol class="process-list">
+            <li><strong>Inspect the assignment.</strong><span>The reference artifact was inaccessible, so the same instructions were read from the instructor’s public GitHub Pages example and verified against the Canvas assignment.</span></li>
+            <li><strong>Profile the raw files.</strong><span>Count statuses, missing coordinates and dates, exact duplicates, repeated identifiers, capacity formats and policy categories.</span></li>
+            <li><strong>Create reproducible data products.</strong><span>A standard-library Python script writes cleaned JSON for the maps, state summaries, chart CSVs and a machine-readable validation report.</span></li>
+            <li><strong>Build an independent interface.</strong><span>The site uses original HTML, CSS and JavaScript, with D3 and TopoJSON only for rendering. It does not copy the instructor’s source code.</span></li>
+            <li><strong>Test claims and interactions.</strong><span>Automated checks reconcile the 536 operating and 469 selected policy records, validate chart totals and scan links. Browser tests cover desktop, mobile, light mode and dark mode.</span></li>
+          </ol>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-downloads">
+          <div class="section-heading"><div><div class="eyebrow">Chart inputs</div><h2 id="method-downloads">Prepared files for external charts</h2></div><p>These files contain only records supported by the documented filters.</p></div>
+          <div class="download-grid">
+            <a href="data/datawrapper_local_actions_by_year.csv" download><strong>Datawrapper line chart</strong><span>Year × policy type, plus total</span></a>
+            <a href="data/flourish_local_actions_treemap.csv" download><strong>Flourish treemap</strong><span>State × policy type counts</span></a>
+            <a href="data/validation_report.json"><strong>Validation report</strong><span>Counts, missingness and duplicate checks</span></a>
+          </div>
+        </section>
+
+        <section class="method-section limitations" aria-labelledby="method-limits">
+          <div class="section-heading"><div><div class="eyebrow">Limitations</div><h2 id="method-limits">What the atlas cannot establish</h2></div></div>
+          <p>The maps describe two changing trackers, not every facility or policy in the country. County shading exaggerates the geographic footprint of town-level actions. Repeated facility names may represent phases, buildings or duplicate candidates; they were not merged without a source-supported rule. The site makes no causal claim about why a policy passed and does not provide legal advice.</p>
+        </section>
+      </div>
+
+      <footer class="source-footer">
+        <p><strong>Methods record:</strong> Data and page last updated <span data-meta="page_last_updated">—</span>. See the linked original sources and downloadable validation report above.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/d3.min.js"></script>
+  <script src="assets/topojson-client.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

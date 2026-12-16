@@ -1,0 +1,60 @@
+{
+  "data_access_date": "2026-12-16",
+  "fractracker": {
+    "raw_records": 1733,
+    "status_counts": {
+      "Proposed": 779,
+      "Operating": 536,
+      "Approved/Permitted/Under construction": 182,
+      "Suspended": 72,
+      "Cancelled": 80,
+      "Expanding": 70,
+      "Pre-proposal": 14
+    },
+    "operating_records": 536,
+    "operating_records_mapped": 536,
+    "operating_missing_coordinates": 0,
+    "operating_invalid_coordinates": 0,
+    "operating_missing_date_created": 0,
+    "operating_missing_mw": 328,
+    "operating_single_numeric_mw": 189,
+    "operating_range_mw_excluded_from_sum": 19,
+    "exact_duplicate_rows": 0,
+    "repeated_facility_name_state_groups": 39,
+    "most_recent_date_updated": "2026-10-27"
+  },
+  "policy_database": {
+    "raw_records": 1876,
+    "status_counts": {
+      "In Committee": 687,
+      "Engrossed": 108,
+      "Proposed": 165,
+      "Signed/Enacted": 224,
+      "Failed": 158,
+      "Passed": 492,
+      "Vetoed": 15,
+      "Pending": 2,
+      "Introduced": 24,
+      "(missing)": 1
+    },
+    "local_records": 506,
+    "local_status_counts": {
+      "Passed": 430,
+      "Signed/Enacted": 39,
+      "Pending": 2,
+      "Introduced": 24,
+      "Failed": 6,
+      "(missing)": 1,
+      "Proposed": 4
+    },
+    "selected_passed_or_enacted_local_records": 469,
+    "selected_missing_action_date": 1,
+    "selected_missing_source_url": 4,
+    "exact_duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "documented_location_corrections": 5,
+    "county_unmatched_after_corrections": 0,
+    "most_recent_selected_action_date": "2026-11-03",
+    "line_chart_records_with_dates": 468
+  }
+}

@@ -1,0 +1,6 @@
+id,original_state,original_locality,corrected_state,corrected_county,reason,source
+78029,Alabama,Laurens County,South Carolina,Laurens,Source record filed Laurens County under Alabama.,https://www.laurenscountyadvertiser.net/2026/07/15/county-imposes-year-long-moratorium-on-data-center-projects/
+78160,Iowa,Dubeque County,Iowa,Dubuque,Source locality spells Dubuque as Dubeque.,https://www.kcrg.com/2026/05/26/dubuque-county-passes-12-month-moratorium-data-centers/
+78193,Lousiana,New Orleans,Louisiana,Orleans,Source state spells Louisiana as Lousiana; New Orleans maps to Orleans Parish.,https://council.nola.gov/news/january-2026/new-orleans-city-council-approves-motions-to-study/
+78259,Minnesota,"North Mankato, Nicolett County",Minnesota,Nicollet,Source locality spells Nicollet as Nicolett.,https://www.southernminnesotanews.com/north-mankato-approves-one-year-data-center-moratorium/
+78438,Vermont,"Royalton, Winsdor County",Vermont,Windsor,Source locality spells Windsor as Winsdor.,https://vnews.com/2026/03/03/royalton-ai-crypto-moratorium-approved/
