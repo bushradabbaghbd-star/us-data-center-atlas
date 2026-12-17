@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DATAWRAPPER_URL = "";
+  const DATAWRAPPER_URL = "https://datawrapper.dwcdn.net/YYHBR/1/";
   const FLOURISH_URL = "";
   const COLORS = {
     Ban: "#7a0019",
@@ -228,6 +228,16 @@
     const path = d3.geoPath();
     const root = svg.append("g");
     let filteredPolicies = allPolicies;
+    const datedMonths = [...new Set(allPolicies.filter((row) => row.action_date).map((row) => row.action_date.slice(0, 7)))].sort();
+    const timelineRange = document.querySelector("#timeline-range");
+    const timelineLabel = document.querySelector("#timeline-label");
+    const timelinePlay = document.querySelector("#timeline-play");
+    let playTimer = null;
+
+    timelineRange.max = String(Math.max(0, datedMonths.length - 1));
+    timelineRange.value = timelineRange.max;
+    document.querySelector("#timeline-start").textContent = datedMonths.length ? formatDate(`${datedMonths[0]}-01`).replace(/ 1,/, "") : "—";
+    document.querySelector("#timeline-end").textContent = datedMonths.length ? formatDate(`${datedMonths.at(-1)}-01`).replace(/ 1,/, "") : "—";
 
     const countyPaths = root.selectAll("path.policy-county").data(counties, (feature) => String(feature.id).padStart(5, "0")).join("path")
       .attr("class", "policy-county")
@@ -246,7 +256,15 @@
     function update() {
       const activeTypes = new Set([...document.querySelectorAll('input[name="policy-type"]:checked')].map((input) => input.value));
       const hideExpired = document.querySelector("#hide-expired").checked;
-      filteredPolicies = allPolicies.filter((row) => activeTypes.has(row.policy_type) && !(hideExpired && row.policy_type === "Moratorium" && row.expired));
+      const selectedIndex = +timelineRange.value;
+      const selectedMonth = datedMonths[selectedIndex];
+      const atLatest = selectedIndex === datedMonths.length - 1;
+      timelineLabel.textContent = selectedMonth ? formatDate(`${selectedMonth}-01`).replace(/ 1,/, "") : "the latest month";
+      timelineRange.setAttribute("aria-valuetext", timelineLabel.textContent);
+      filteredPolicies = allPolicies.filter((row) => {
+        const visibleByDate = row.action_date ? row.action_date.slice(0, 7) <= selectedMonth : atLatest;
+        return visibleByDate && activeTypes.has(row.policy_type) && !(hideExpired && row.policy_type === "Moratorium" && row.expired);
+      });
       countyPaths
         .attr("fill", (feature) => {
           const fips = String(feature.id).padStart(5, "0");
@@ -289,9 +307,35 @@
       });
 
     document.querySelectorAll('input[name="policy-type"], #hide-expired').forEach((input) => input.addEventListener("change", update));
+    timelineRange.addEventListener("input", update);
+    timelinePlay.addEventListener("click", () => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        timelinePlay.textContent = "Play timeline";
+        timelinePlay.setAttribute("aria-pressed", "false");
+        return;
+      }
+      if (+timelineRange.value >= +timelineRange.max) timelineRange.value = "0";
+      timelinePlay.textContent = "Pause timeline";
+      timelinePlay.setAttribute("aria-pressed", "true");
+      update();
+      playTimer = setInterval(() => {
+        if (+timelineRange.value >= +timelineRange.max) {
+          clearInterval(playTimer);
+          playTimer = null;
+          timelinePlay.textContent = "Play timeline";
+          timelinePlay.setAttribute("aria-pressed", "false");
+          return;
+        }
+        timelineRange.value = String(+timelineRange.value + 1);
+        update();
+      }, 650);
+    });
     document.querySelector("#policy-reset").addEventListener("click", () => {
       document.querySelectorAll('input[name="policy-type"]').forEach((input) => { input.checked = true; });
       document.querySelector("#hide-expired").checked = false;
+      timelineRange.value = timelineRange.max;
       update();
     });
     document.querySelectorAll("[data-policy-legend]").forEach((button) => button.addEventListener("click", () => {

@@ -135,6 +135,14 @@ tbody tr:hover { background: var(--blue-light); }
 .expired-toggle { padding-left: 1rem; border-left: 1px solid var(--line); }
 .policy-legend { padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
 
+.timeline-control { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.timeline-copy { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.timeline-copy h3 { margin: .15rem 0 .8rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
+.timeline-control input[type="range"] { width: 100%; min-height: 28px; accent-color: var(--crimson); }
+.timeline-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.timeline-control .chart-note { margin-bottom: 0; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .chart-card { padding: 1rem; min-width: 0; }
 .chart-card-header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }

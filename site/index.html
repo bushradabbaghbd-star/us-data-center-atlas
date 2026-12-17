@@ -115,6 +115,20 @@
           <p>If a county has several actions, the display priority is ban, moratorium, zoning and siting, then other action.</p>
         </div>
 
+        <div class="timeline-control" aria-labelledby="timeline-heading">
+          <div class="timeline-copy">
+            <div>
+              <div class="eyebrow">Month-by-month timeline</div>
+              <h3 id="timeline-heading">Actions passed through <span id="timeline-label">the latest month</span></h3>
+            </div>
+            <button class="secondary-button" id="timeline-play" type="button" aria-pressed="false">Play timeline</button>
+          </div>
+          <label class="sr-only" for="timeline-range">Show actions passed through month</label>
+          <input id="timeline-range" type="range" min="0" max="0" value="0" step="1">
+          <div class="timeline-ends" aria-hidden="true"><span id="timeline-start">—</span><span id="timeline-end">—</span></div>
+          <p class="chart-note" id="timeline-note">The map is cumulative. The one undated selected action appears only at the latest setting.</p>
+        </div>
+
         <fieldset class="policy-filters">
           <legend>Show policy types</legend>
           <label><input type="checkbox" name="policy-type" value="Ban" checked> Ban</label>
@@ -213,10 +227,11 @@
         <section class="method-section" aria-labelledby="method-process">
           <div class="section-heading"><div><div class="eyebrow">Step 3</div><h2 id="method-process">Build, inspect and revise</h2></div></div>
           <ol class="process-list">
-            <li><strong>Inspect the assignment.</strong><span>The reference artifact was inaccessible, so the same instructions were read from the instructor’s public GitHub Pages example and verified against the Canvas assignment.</span></li>
+            <li><strong>Inspect the assignment.</strong><span>The authenticated reference artifact, its fourth-section narrative requirements, the instructor’s public GitHub Pages example and the Canvas assignment were reviewed before the final build.</span></li>
             <li><strong>Profile the raw files.</strong><span>Count statuses, missing coordinates and dates, exact duplicates, repeated identifiers, capacity formats and policy categories.</span></li>
             <li><strong>Create reproducible data products.</strong><span>A standard-library Python script writes cleaned JSON for the maps, state summaries, chart CSVs and a machine-readable validation report.</span></li>
             <li><strong>Build an independent interface.</strong><span>The site uses original HTML, CSS and JavaScript, with D3 and TopoJSON only for rendering. It does not copy the instructor’s source code.</span></li>
+            <li><strong>Define the narrative scope.</strong><span>The first page establishes the reported installed base; the second shows where local restrictions are spreading. “Backlash Next Door” is identified as optional in the assignment and is not included, so the site makes no unsupported claim about what caused a restriction.</span></li>
             <li><strong>Test claims and interactions.</strong><span>Automated checks reconcile the 536 operating and 469 selected policy records, validate chart totals and scan links. Browser tests cover desktop, mobile, light mode and dark mode.</span></li>
           </ol>
         </section>
