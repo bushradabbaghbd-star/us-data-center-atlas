@@ -117,7 +117,7 @@
     svg.selectAll("*").remove();
     const tooltip = document.querySelector("#facility-tooltip");
     const projection = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
-    const path = d3.geoPath();
+    const path = d3.geoPath(projection);
     const counties = topojson.feature(topology, topology.objects.counties).features;
     const stateMesh = topojson.mesh(topology, topology.objects.states, (a, b) => a !== b);
     const root = svg.append("g");
@@ -225,7 +225,8 @@
     const tooltip = document.querySelector("#policy-tooltip");
     const counties = topojson.feature(topology, topology.objects.counties).features;
     const stateMesh = topojson.mesh(topology, topology.objects.states, (a, b) => a !== b);
-    const path = d3.geoPath();
+    const projection = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+    const path = d3.geoPath(projection);
     const root = svg.append("g");
     let filteredPolicies = allPolicies;
     const datedMonths = [...new Set(allPolicies.filter((row) => row.action_date).map((row) => row.action_date.slice(0, 7)))].sort();
