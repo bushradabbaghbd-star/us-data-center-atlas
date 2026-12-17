@@ -197,6 +197,8 @@ tbody tr:hover { background: var(--blue-light); }
   .site-header { position: static; }
   .brand { font-size: .95rem; }
   .theme-button { margin-left: auto; }
+  .primary-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem; overflow: visible; }
+  .primary-nav a { display: grid; place-items: center; min-height: 44px; padding: .45rem .3rem; white-space: normal; text-align: center; font-size: .74rem; line-height: 1.2; }
   .hero { padding-top: 4rem; padding-bottom: 4rem; }
   .hero h1 { font-size: clamp(2.5rem, 14vw, 4.2rem); }
   .stat-row > div { flex: 1 1 130px; min-width: 0; }
@@ -209,6 +211,7 @@ tbody tr:hover { background: var(--blue-light); }
   .process-list li { grid-template-columns: 1fr; gap: .3rem; }
   .expired-toggle { width: 100%; padding: .7rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .chart-card-header { flex-direction: column; }
+  .timeline-copy { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
